@@ -2,7 +2,8 @@ import 'dotenv/config';
 import { z } from 'zod';
 
 const EnvSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  // Render sets RENDER=true on every service: treat it as production even if NODE_ENV was never set there
+  NODE_ENV: z.enum(['development', 'test', 'production']).default(process.env.RENDER ? 'production' : 'development'),
   PORT: z.coerce.number().default(4000),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters'),

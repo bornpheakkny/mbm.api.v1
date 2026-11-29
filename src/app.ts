@@ -54,7 +54,7 @@ export function createApp() {
   app.get('/api/config', (_req, res) => res.json({ sms: smsConfigured() || env.NODE_ENV !== 'production' }));
   // email/sms show which delivery is active (no secrets), so a missing setting is easy to spot
   app.get('/api/health', (_req, res) =>
-    res.json({ status: 'ok', time: new Date().toISOString(), email: emailProvider() ?? 'not configured', sms: smsConfigured() ? 'twilio' : 'not configured' }),
+    res.json({ status: 'ok', time: new Date().toISOString(), mode: env.NODE_ENV, email: emailProvider() ?? 'not configured', sms: smsConfigured() ? 'twilio' : 'not configured' }),
   );
 
   app.use('/api/auth/mfa', requireAuth, mfaRoutes);
